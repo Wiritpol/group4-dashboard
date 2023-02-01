@@ -21,6 +21,10 @@ df.columns = [
 power = df[df["emission_type"].str.contains("ภาคเกษตร")]
 # power2 = power[power["BE"] == 2543]
 power3 = df[df["emission_type"].str.contains("ภาคพลังงาน")]
+power_industrial = df[df["emission_type"].str.contains("ภาคอุตสาหกรรมและการใช้ผลิตภัณฑ์")]
+power_forrest = df[df["emission_type"].str.contains("ภาคป่าไม้และการใช้ประโยชน์ที่ดิน")]
+power_waste = df[df["emission_type"].str.contains("ภาคของเสีย")]
+
 
 fig = px.line(power, x="BE", y="quantity", color="sub_category")
 fig2 = px.bar(power, x="BE", y="quantity", color="sub_category", orientation="v", barmode="group")
@@ -30,6 +34,17 @@ fig4 = px.line(power3, x="BE", y="quantity", color="sub_category")
 fig5 = px.bar(power3, x="BE", y="quantity", color="sub_category", orientation="v", barmode="group")
 fig6 = px.pie(power3, values ="quantity", names ="sub_category")
 
+fig7 = px.line(power_industrial, x="BE", y="quantity", color="sub_category")
+fig8 = px.bar(power_industrial, x="BE", y="quantity", color="sub_category", orientation="v", barmode="group")
+fig9 = px.pie(power_industrial, values ="quantity", names ="sub_category")
+
+fig10 = px.line(power_forrest, x="BE", y="quantity", color="sub_category")
+fig11 = px.bar(power_forrest, x="BE", y="quantity", color="sub_category", orientation="v", barmode="group")
+fig12 = px.pie(power_forrest, values ="quantity", names ="sub_category")
+
+fig13 = px.line(power_waste, x="BE", y="quantity", color="sub_category")
+fig14 = px.bar(power_waste, x="BE", y="quantity", color="sub_category", orientation="v", barmode="group")
+fig15 = px.pie(power_waste, values ="quantity", names ="sub_category")
 
 
 
