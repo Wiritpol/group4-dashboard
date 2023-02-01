@@ -3,7 +3,7 @@ import dash_bootstrap_components as dbc
 import plotly.express as px
 import pandas
 
-app = Dash(__name__, external_stylesheets=[dbc.themes.MINTY])
+app = Dash(__name__, external_stylesheets=[dbc.themes.DARKLY])
 
 colors = {"background": "#000000", "text": "#7FDBFF"}
 
@@ -19,13 +19,16 @@ df.columns = [
     "quantity",
 ]
 power = df[df["emission_type"].str.contains("ภาคเกษตร")]
-power2 = power[power["BE"] == 2543]
+# power2 = power[power["BE"] == 2543]
+power3 = df[df["emission_type"].str.contains("ภาคพลังงาน")]
 
 fig = px.line(power, x="BE", y="quantity", color="sub_category")
-
 fig2 = px.bar(power, x="BE", y="quantity", color="sub_category", orientation="v", barmode="group")
+fig3 = px.pie(power, values ="quantity", names ="sub_category")
 
-fig3 = px.pie(power2, values ="quantity", names ="sub_category")
+fig4 = px.line(power3, x="BE", y="quantity", color="sub_category")
+fig5 = px.bar(power3, x="BE", y="quantity", color="sub_category", orientation="v", barmode="group")
+fig6 = px.pie(power3, values ="quantity", names ="sub_category")
 
 
 
@@ -60,7 +63,10 @@ app.layout = html.Div(
                     children="ภาคการเกษตร",
                     style={
                         "textAlign": "left",
-                        "font-size": "32px"
+                        "font-size": "28px",
+                        "color": "white",
+                        "textAlign": "center",
+                        "background-color": "red"
                     },
                 ),
             ],
@@ -81,8 +87,38 @@ app.layout = html.Div(
             ],
             className="row",
         ),
+         html.Div(
+            children=[
+                html.Div(
+                    children="ภาคพลังงาน",
+                    style={
+                        "textAlign": "left",
+                        "font-size": "28px",
+                        "color": "white",
+                        "textAlign": "center"
+                    },
+                ),
+            ],
+            className="row",
+        ),
+        html.Div(
+            children=[
+                html.Div(
+                    [dcc.Graph(id="example-graph-1", figure=fig4)], className="row"
+                ),
+                html.Div(
+                    [dcc.Graph(id="example-graph-2", figure=fig5)], className="row"
+                ),
+                html.Div(
+                    [dcc.Graph(id="example-graph-3", figure=fig6)], className="row"
+                ),
+        
+            ],
+            className="row",
+        ),
         html.Div([
-            html.Button("Hello", className="btn btn-primary")
+            html.Button("Hello", className="btn btn-primary",)
+
         ],className="row",
         ),
     ]
