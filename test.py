@@ -29,12 +29,13 @@ fig3 = px.pie(power2, values ="quantity", names ="sub_category")
 
 
 
+
 app.layout = html.Div(
     children=[
         html.Div(
             children=[
                 html.H1(
-                    children="Hello Dash",
+                    children="การปล่อยและกักเก็บก๊าซเรือนกระจกของประเทศไทย",
                     style={
                         "textAlign": "center",
                     },
@@ -45,9 +46,21 @@ app.layout = html.Div(
         html.Div(
             children=[
                 html.Div(
-                    children="Dash: A web application framework for your data.",
+                    children="ข้อมูลและสถิติการปล่อยและกักเก็บก๊าซเรือนกระจกของประเทศไทยในแต่ละภาคส่วน",
                     style={
                         "textAlign": "center",
+                    },
+                ),
+            ],
+            className="row",
+        ),
+        html.Div(
+            children=[
+                html.Div(
+                    children="ภาคการเกษตร",
+                    style={
+                        "textAlign": "left",
+                        "font-size": "32px"
                     },
                 ),
             ],
@@ -62,8 +75,9 @@ app.layout = html.Div(
                     [dcc.Graph(id="example-graph-2", figure=fig2)], className="col"
                 ),
                 html.Div(
-                    [dcc.Graph(id="example-graph-2", figure=fig3)], className="col"
+                    [dcc.Graph(id="example-graph-3", figure=fig3)], className="row"
                 ),
+        
             ],
             className="row",
         ),
