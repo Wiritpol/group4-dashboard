@@ -1,48 +1,62 @@
-from dash import Dash, dcc, html, Input, Output
+from dash import Dash, dcc, html, Input, Output, State
+from dash.dependencies import Input, Output, ALL, State, MATCH, ALLSMALLER
 import dash_bootstrap_components as dbc
 import plotly.express as px
-import pandas
+import pandas 
+import numpy as np
 
-app = Dash(__name__, external_stylesheets=[dbc.themes.CYBORG])
-colors = {"background": "#111111", "text": "#7FDBFF"}
-df = pandas.read_excel("it-16-30-onet-p6-stats-by-content-by-province.xlsx")
+
+app = Dash(__name__, external_stylesheets=[dbc.themes.DARKLY])
+df = pandas.read_excel('it-16-30-onet-p6-stats-by-content-by-province.xlsx')
 df.columns = [
-    "YEAR_COURSE",
-    "จังหวัด",
-    "ชื่อวิชา",
-    "sub_category",
-    "en_sub_category",
-    "คะแนนเต็ม","คะแนนเฉลี่ย","2","3","4","5","6"
-]
-df["คะแนนเฉลี่ย"] = df["คะแนนเฉลี่ย"].replace("-", 0)
+            'YEAR_COURSE', 
+            'จังหวัด', 
+            'ชื่อวิชา', 
+            'sub_category', 
+            'en_sub_category', 
+            'คะแนนเต็ม','คะแนนเฉลี่ย','2','3','4','5','6']
+
+df["คะแนนเต็ม"] = df["คะแนนเต็ม"].replace("-", 0)
+
+
 @app.callback(
-    Output("pie-graph", "figure"),
-    Output("scatter-graph", "figure"),
-    Input("year", "value"),
-    Input("จังหวัด", "value"),
-)
-def show_data(selected_year, emission_type):
-    print(selected_year, emission_type)
-    filtered_df = df[df["YEAR_COURSE"] == int(selected_year)][
-        df["จังหวัด"].str.contains(emission_type)
+            Output("pie-graph","figure"), 
+            Input('year','value'),
+            Input("จังหวัด", "value"),
+            Input("choice", "value"),
+            )
+def update_graph(selected_year, จังหวัด, chart_choice):
+    filtted_data = df[df['YEAR_COURSE'] == int(selected_year)][
+        df["จังหวัด"].str.contains(จังหวัด)
     ]
-    
-    fig = px.pie(
-        filtered_df,
-        values="คะแนนเฉลี่ย",
-        names="ชื่อวิชา",
-    )
-    fig2 = px.scatter(filtered_df, x="คะแนนเฉลี่ย", y="คะแนนเต็ม", color="ชื่อวิชา")
 
     
-    return fig,fig2
+    if chart_choice == 'scatter':
+        fig = px.scatter(filtted_data, x="คะแนนเฉลี่ย", y="คะแนนเต็ม", color="ชื่อวิชา")
+        return fig
 
+    elif chart_choice == 'pie':
+        fig = px.pie(
+                    filtted_data,
+                    values='คะแนนเฉลี่ย', 
+                    names='ชื่อวิชา',)
+        return fig
+
+
+    elif chart_choice == "line":
+        fig = px.line(filtted_data, 
+                    x="YEAR_COURSE", y="คะแนนเต็ม", 
+                    color="sub_category",
+                    orientation="v", 
+                    text_auto=True)    
+        return fig
 app.layout = html.Div(
+    style={'width': '100%', 'display': 'inline-block','padding': 10},
     children=[
         html.Div(
             children=[
                 html.H1(
-                    children="คะแนน o-net",
+                    children="คะแนนเต็ม",
                     style={
                         "textAlign": "center",
                     },
@@ -53,7 +67,7 @@ app.layout = html.Div(
         html.Div(
             children=[
                 html.Div(
-                    children="Dash: A web application framework for your data.",
+                    children="Quantity data.",
                     style={
                         "textAlign": "center",
                     },
@@ -66,27 +80,30 @@ app.layout = html.Div(
                 html.Div(
                     [
                         dcc.Graph(id="pie-graph"),
-                        dcc.Graph(id="scatter-graph"),
                     ],
                     className="col-8",
-        
                 ),
                 html.Div(
                     [
                         dbc.Select(
-                            options=[
-                                dict(label=be, value=be) for be in df["YEAR_COURSE"].unique()
-                            ],
                             id="year",
                             value=df["YEAR_COURSE"].min(),
+                            options=[{'label': s, 'value': s} for s in np.sort(df['YEAR_COURSE'].unique())],    
                         ),
+                       
                         dbc.Select(
+                            id="จังหวัด",
+                            value=df["จังหวัด"][0],
                             options=[
                                 dict(label=et.strip(), value=et.strip())
                                 for et in df["จังหวัด"].unique()
                             ],
-                            id="จังหวัด",
-                            value=df["จังหวัด"][0],
+                        ),
+                        dcc.RadioItems(
+                            id=('choice'),
+                            options=[{'label': 'Scatter Chart', 'value': 'scatter'},
+                                    {'label': 'Pie Chart', 'value': 'pie'}],
+                            value= 'scatter',
                         ),
                     ],
                     className="col-4",
@@ -98,5 +115,8 @@ app.layout = html.Div(
     className="container-fluid",
 )
 
-if __name__ == "__main__":
+                        
+                        
+
+if __name__ == '__main__':
     app.run_server(debug=True)
