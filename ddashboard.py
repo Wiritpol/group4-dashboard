@@ -41,6 +41,7 @@ def update_graph(selected_year, จังหวัด, chart_choice):
                     values='คะแนนเฉลี่ย', 
                     names='ชื่อวิชา',
                     title='Population of American continent',
+                    
                     color_discrete_sequence=px.colors.sequential.RdBu
                      )
         return fig
