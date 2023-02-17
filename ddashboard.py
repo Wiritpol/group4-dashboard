@@ -39,7 +39,10 @@ def update_graph(selected_year, จังหวัด, chart_choice):
         fig = px.pie(
                     filtted_data,
                     values='คะแนนเฉลี่ย', 
-                    names='ชื่อวิชา',)
+                    names='ชื่อวิชา',
+                    title='Population of American continent',
+                    color_discrete_sequence=px.colors.sequential.RdBu
+                     )
         return fig
 
 
@@ -67,7 +70,7 @@ app.layout = html.Div(
         html.Div(
             children=[
                 html.Div(
-                    children="Quantity data.",
+                    children="ระหว่างปี 2561-2564 ทั่วประเทศ",
                     style={
                         "textAlign": "center",
                     },
