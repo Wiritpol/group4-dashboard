@@ -32,18 +32,29 @@ def update_graph(selected_year, จังหวัด, chart_choice):
 
     
     if chart_choice == 'scatter':
-        fig = px.scatter(filtted_data, x="คะแนนเฉลี่ย", y="คะแนนเต็ม", color="ชื่อวิชา")
+        fig = px.scatter(filtted_data, 
+            x="คะแนนเฉลี่ย", 
+            y="คะแนนเต็ม", 
+            color="ชื่อวิชา", )
+            # color_discrete_map={'Thur':'lightcyan',
+            #                         'Fri':'cyan',
+            #                         'Sat':'royalblue',
+            #                         'Sun':'darkblue'})
+        # fig.update_traces(textposition='inside', textinfo='percent+label')
         return fig
 
     elif chart_choice == 'pie':
-        fig = px.pie(
-                    filtted_data,
+        fig = px.pie(filtted_data,
                     values='คะแนนเฉลี่ย', 
                     names='ชื่อวิชา',
                     title='Population of American continent',
-                    
-                    color_discrete_sequence=px.colors.sequential.RdBu
-                     )
+                    color='ชื่อวิชา',
+                    #color_discrete_sequence=px.colors.sequential.RdBu,
+                    color_discrete_map={'วิทยาศาสตร์':'#aaaaaa',
+                                 'คณิตศาสตร์':'#d2d0bc',
+                                 'ภาษาไทย':'#f7e9b5',
+                                 'ภาษาอังกฤษ':'#c3a59f',} )
+                     
         return fig
 
 
