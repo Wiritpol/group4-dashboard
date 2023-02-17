@@ -56,7 +56,7 @@ app.layout = html.Div(
         html.Div(
             children=[
                 html.H1(
-                    children="คะแนนเต็ม",
+                    children="คะแนนเฉลี่ย O-NET",
                     style={
                         "textAlign": "center",
                     },
