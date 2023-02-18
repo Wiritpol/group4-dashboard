@@ -6,7 +6,7 @@ import pandas
 import numpy as np
 
 
-app = Dash(__name__, external_stylesheets=[dbc.themes.DARKLY])
+app = Dash(__name__, external_stylesheets=[dbc.themes.SKETCHY])
 df = pandas.read_excel('it-16-30-onet-p6-stats-by-content-by-province.xlsx')
 df.columns = [
             'YEAR_COURSE', 
@@ -33,9 +33,9 @@ def update_graph(selected_year, จังหวัด, chart_choice):
     
     if chart_choice == 'scatter':
         fig = px.scatter(filtted_data, 
-            x="คะแนนเฉลี่ย", 
-            y="คะแนนเต็ม", 
-            color="ชื่อวิชา", )
+                        x="คะแนนเฉลี่ย", 
+                        y="คะแนนเต็ม", 
+                        color="ชื่อวิชา", )
             # color_discrete_map={'Thur':'lightcyan',
             #                         'Fri':'cyan',
             #                         'Sat':'royalblue',
@@ -51,9 +51,11 @@ def update_graph(selected_year, จังหวัด, chart_choice):
                     color='ชื่อวิชา',
                     #color_discrete_sequence=px.colors.sequential.RdBu,
                     color_discrete_map={'วิทยาศาสตร์':'#aaaaaa',
-                                 'คณิตศาสตร์':'#d2d0bc',
-                                 'ภาษาไทย':'#f7e9b5',
-                                 'ภาษาอังกฤษ':'#c3a59f',} )
+                                        'คณิตศาสตร์':'#d2d0bc',
+                                        'ภาษาไทย':'#f7e9b5',
+                                        'ภาษาอังกฤษ':'#c3a59f',} )
+        fig.update_traces(textposition = 'inside',
+                        textinfo = 'percent+label')
                      
         return fig
 
@@ -73,7 +75,10 @@ app.layout = html.Div(
                 html.H1(
                     children="คะแนนเฉลี่ย O-NET",
                     style={
-                        "textAlign": "center",
+                        "textAlign" : "center",
+                        "background-color": "#f5f5dc",
+                        "border": "5px outset #c39797",
+                        "color" : "#696969",
                     },
                 )
             ],
@@ -85,6 +90,9 @@ app.layout = html.Div(
                     children="ระหว่างปี 2561-2564 ทั่วประเทศ",
                     style={
                         "textAlign": "center",
+                        "background-color": "#faebd7",
+                        "border": "5px outset #cbbeb5",
+                        "color" : "#808080",
                     },
                 ),
             ],
