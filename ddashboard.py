@@ -35,25 +35,27 @@ def update_graph(selected_year, จังหวัด, chart_choice):
         fig = px.scatter(filtted_data, 
                         x="คะแนนเฉลี่ย", 
                         y="คะแนนเต็ม", 
-                        color="ชื่อวิชา", )
-            # color_discrete_map={'Thur':'lightcyan',
-            #                         'Fri':'cyan',
-            #                         'Sat':'royalblue',
-            #                         'Sun':'darkblue'})
-        # fig.update_traces(textposition='inside', textinfo='percent+label')
+                        color="ชื่อวิชา", 
+                        color_discrete_map={'วิทยาศาสตร์':'#aaaaaa',
+                                        'คณิตศาสตร์':'#d2d0bc',
+                                        'ภาษาไทย':'#f7e9b5',
+                                        'ภาษาอังกฤษ':'#c3a59f',} 
+                        )
+
         return fig
 
     elif chart_choice == 'pie':
         fig = px.pie(filtted_data,
                     values='คะแนนเฉลี่ย', 
                     names='ชื่อวิชา',
-                    title='Population of American continent',
+                    #title='Population of American continent',
                     color='ชื่อวิชา',
                     #color_discrete_sequence=px.colors.sequential.RdBu,
                     color_discrete_map={'วิทยาศาสตร์':'#aaaaaa',
                                         'คณิตศาสตร์':'#d2d0bc',
                                         'ภาษาไทย':'#f7e9b5',
-                                        'ภาษาอังกฤษ':'#c3a59f',} )
+                                        'ภาษาอังกฤษ':'#c3a59f',}                     
+                    )
         fig.update_traces(textposition = 'inside',
                         textinfo = 'percent+label')
                      
@@ -67,6 +69,7 @@ def update_graph(selected_year, จังหวัด, chart_choice):
                     orientation="v", 
                     text_auto=True)    
         return fig
+
 app.layout = html.Div(
     style={'width': '100%', 'display': 'inline-block','padding': 10},
     children=[
@@ -79,6 +82,7 @@ app.layout = html.Div(
                         "background-color": "#f5f5dc",
                         "border": "5px outset #c39797",
                         "color" : "#696969",
+                        # "font-family" : "Mali, sans-serif",
                     },
                 )
             ],
@@ -126,7 +130,7 @@ app.layout = html.Div(
                             id=('choice'),
                             options=[{'label': 'Scatter Chart', 'value': 'scatter'},
                                     {'label': 'Pie Chart', 'value': 'pie'}],
-                            value= 'scatter',
+                            value= 'scatter', 
                         ),
                     ],
                     className="col-4",
